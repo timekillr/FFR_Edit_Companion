@@ -1,6 +1,10 @@
 # FFR Edit Companion
 
-Android and local browser companions for [FFR Edit](https://github.com/timekillr/FFR_Edit), a Decky save editor for Final Fantasy Resonance. Version 0.2.0. Saves and backups stay on the Steam Deck/Linux machine. The companion requires the plugin; it does not edit saves stored on Android.
+Android and local browser companions for [FFR Edit](https://github.com/timekillr/FFR_Edit), a Decky save editor for Final Fantasy Resonance. Version 0.2.1. Saves and backups stay on the Steam Deck/Linux machine. The companion requires the plugin; it does not edit saves stored on Android.
+
+## Changes in 0.2.1
+
+Use with FFR Edit 0.2.2. Save, restore, reload and pairing confirmations now appear inside the app. Leaving the app cancels a pending confirmation. A completed write with a backup or sync problem shows a warning. Reopen the slot to check the result before another edit.
 
 ## Changes in 0.2.0
 
