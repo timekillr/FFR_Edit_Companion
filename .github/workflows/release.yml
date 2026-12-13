@@ -32,7 +32,7 @@ jobs:
           PYCODE
           git rm --ignore-unmatch source-bootstrap.zip source-bootstrap.b64
           git add --all
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import tested FFR Edit 0.2.0 source'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import tested FFR Edit Companion source'
           git push origin HEAD:main
       - uses: actions/setup-java@v4
         with:
@@ -73,4 +73,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create v0.2.0 artifacts/FFR_Edit_Companion.apk artifacts/FFR_Edit_Web.zip artifacts/SHA256SUMS --target "$(git rev-parse HEAD)" --title "FFR Edit Companion 0.2.0" --notes "Updated backup verification receipts and safe connection lifecycle. The signed APK is SHA-256 checked and its APK signature verified. Version 0.2.0 introduces a stable release signing key; uninstall the old CI debug-signed 0.1.0 app once before installing and pairing again. Requires FFR Edit 0.2.0 for archive verification."
+          VERSION=$(awk '/versionName/ {print $2; exit}' app/build.gradle | tr -d "'")
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release create "v$VERSION" artifacts/FFR_Edit_Companion.apk artifacts/FFR_Edit_Web.zip artifacts/SHA256SUMS --target "$(git rev-parse HEAD)" --title "FFR Edit Companion $VERSION" --notes "Save, Restore and Forget now show an in-app confirmation. Leaving the app cancels an unanswered prompt. Blank item quantities are rejected. Use with FFR Edit 0.2.2 for write warnings. Install the signed APK over 0.2.0 to keep your pairing."
